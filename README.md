@@ -1,46 +1,44 @@
-<!-- 4vvvv · Personal GitHub profile | All artwork lives in assets/ -->
-<div align="center">
-  <img src="assets/hero.svg" width="100%" alt="Hi, I'm 4vvvv. AI Agent Developer and Security Explorer. Building intelligent systems, exploring secure and reliable AI." />
-</div>
+<a href="https://sw-8189.github.io/sw-8189/"><img src="assets/hero.svg" width="100%" alt="4vvvv — AI agents and security. Open the trefoil sculpture in 3D." /></a>
 
-<div align="center">
-  <a href="#about-me">About</a> · <a href="#featured-projects">Projects</a> · <a href="#research-interests">Research</a> · <a href="#github-analytics">Activity</a> · <a href="https://github.com/sw-8189?tab=repositories">Repositories ↗</a>
-</div>
+**[Enter the interactive portfolio ↗](https://sw-8189.github.io/sw-8189/)**　 ·　 [View 3D model](assets/trefoil.stl)　 ·　 [Selected work](#selected-work)　 ·　 [Research](#research)　 ·　 [Activity](#activity)
 
-## About me
+I’m **4vvvv**, a network engineering student. I build LLM applications and study how to make retrieval and tool-using agents more reliable.
 
-<div align="center">
-  <img src="assets/about.svg" width="49%" alt="Network Engineering student. Interested in AI agents, AI security, LLM applications, and backend engineering." />
-  <img src="assets/stack.svg" width="49%" alt="Tech stack: Python, Java, LangChain, LangGraph, RAG, FastAPI, Spring Boot, SQLAlchemy, PostgreSQL, MySQL, Milvus, Docker and Git." />
-</div>
+## Selected work
 
-I enjoy turning ideas into working systems and exploring how intelligent agents can become more reliable and secure. Currently learning through engineering practice and research.
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/sw-8189/LLM_GA_RAG_Optimization"><img src="assets/project-rag.svg" width="100%" alt="Retrieval layers" /></a><br/><strong><a href="https://github.com/sw-8189/LLM_GA_RAG_Optimization">LLM-GA RAG Optimization ↗</a></strong><br/>Using genetic algorithms and LLMs to tune retrieval configurations.</td>
+<td width="50%" valign="top"><a href="https://github.com/sw-8189/learning-platform"><img src="assets/project-learning.svg" width="100%" alt="Modular learning structure" /></a><br/><strong><a href="https://github.com/sw-8189/learning-platform">Learning Platform ↗</a></strong><br/>An online learning platform built as a practical study of Java application design.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/sw-8189/HEGCL"><img src="assets/project-hegcl.svg" width="100%" alt="Connected hypergraph" /></a><br/><strong><a href="https://github.com/sw-8189/HEGCL">HEGCL ↗</a></strong><br/>Reproducing and experimenting with hypergraph contrastive learning.</td>
+<td width="50%" valign="top"><a href="https://github.com/sw-8189/uav-patent-publication-dataset"><img src="assets/project-dataset.svg" width="100%" alt="Flight paths and terrain contours" /></a><br/><strong><a href="https://github.com/sw-8189/uav-patent-publication-dataset">UAV Patent Dataset ↗</a></strong><br/>Building a patent dataset to study UAV publications and their citation networks.</td>
+</tr>
+</table>
 
-## Featured projects
+[Browse all repositories ↗](https://github.com/sw-8189?tab=repositories)
 
-<div align="center">
-  <a href="https://github.com/sw-8189/LLM_GA_RAG_Optimization"><img src="assets/project-rag.svg" width="49%" alt="LLM-GA RAG Optimization — LLM-assisted genetic algorithms for retrieval configuration." /></a>
-  <a href="https://github.com/sw-8189/learning-platform"><img src="assets/project-learning.svg" width="49%" alt="Learning Platform — online learning platform and Java application practice." /></a>
-  <a href="https://github.com/sw-8189/HEGCL"><img src="assets/project-hegcl.svg" width="49%" alt="HEGCL — hypergraph contrastive learning reproduction and experiments." /></a>
-  <a href="https://github.com/sw-8189/uav-patent-publication-dataset"><img src="assets/project-dataset.svg" width="49%" alt="UAV Patent Dataset — patent data construction and citation network analysis." /></a>
-</div>
+## Research
 
-## Research interests
+**Agent security** · How do agents handle untrusted instructions, and how can we evaluate their behavior when they use tools?
 
-<img src="assets/research.svg" width="100%" alt="Research interests: Agent Security (prompt injection, secure tool use, behavior evaluation); Intelligent Systems (RAG, multi-agent workflows, LLM applications)." />
+**Intelligent systems** · I’m exploring multi-agent orchestration, retrieval evaluation, and the engineering behind LLM applications.
 
-## GitHub analytics
+<details>
+<summary><strong>Tools I work with</strong></summary>
 
-<a href="https://github.com/sw-8189"><img src="assets/analytics.svg" width="100%" alt="GitHub public repository statistics and contribution landscape, updated by GitHub Actions." /></a>
+| Area | Tools |
+| --- | --- |
+| Languages | Python, Java |
+| Agents & retrieval | LangChain, LangGraph, RAG |
+| Backend | FastAPI, Spring Boot, SQLAlchemy |
+| Data & infrastructure | PostgreSQL, MySQL, Milvus, Docker, Git |
 
-<sub>Generated from GitHub API data. Stars earned counts stars on public, non-fork repositories. Calendar availability depends on API access.</sub>
+</details>
 
-## Currently exploring
+## Activity
 
-<img src="assets/exploring.svg" width="100%" alt="Multi-Agent workflow orchestration, LLM security, and RAG optimization." />
+<a href="https://github.com/sw-8189?tab=repositories"><img src="assets/analytics.svg" width="100%" alt="GitHub activity. Public repositories, stars earned on non-fork repositories, followers, and contribution history when available." /></a>
 
-<div align="center">
-  <img src="assets/footer.svg" width="100%" alt="Learn deeply. Build patiently. Keep exploring." />
-  <p><strong>博学而笃志，厚积而薄发。</strong></p>
-  <p><a href="https://github.com/sw-8189?tab=repositories">Explore my repositories ↗</a></p>
-</div>
+*博学而笃志，厚积而薄发。*

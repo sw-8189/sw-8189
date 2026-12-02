@@ -1,68 +1,164 @@
-"""Generate the activity dashboard from public GitHub API data.
-Run locally with python scripts/update_analytics.py --placeholder for an empty dashboard.
-Set GITHUB_TOKEN to a token permitted to query public GraphQL data for the calendar.
-"""
-from pathlib import Path
-from html import escape
-from datetime import datetime, timezone
-from urllib.request import Request, urlopen
-import json, os, sys
-ROOT=Path(__file__).resolve().parents[1]/'assets'
-USER=os.getenv('PROFILE_USER','sw-8189')
-TOKEN=os.getenv('GITHUB_TOKEN','')
-def request(url, payload=None):
-    headers={'Accept':'application/vnd.github+json','User-Agent':'profile-dashboard','X-GitHub-Api-Version':'2022-11-28'}
-    if TOKEN: headers['Authorization']='Bearer '+TOKEN
-    if payload: headers['Content-Type']='application/json'
-    req=Request(url,data=json.dumps(payload).encode() if payload else None,headers=headers)
-    with urlopen(req,timeout=35) as resp: return json.load(resp)
-def collect():
-    profile=request(f'https://api.github.com/users/{USER}')
-    repos=[]; page=1
-    while True:
-        data=request(f'https://api.github.com/users/{USER}/repos?per_page=100&page={page}&type=owner')
-        repos.extend(data)
-        if len(data)<100: break
-        page+=1
-    data={'repos':profile['public_repos'],'stars':sum(r['stargazers_count'] for r in repos if not r['fork']),'followers':profile['followers'],'calendar':None}
-    try:
-        result=request('https://api.github.com/graphql',{'query':'''query($login:String!){ user(login:$login){ contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { date contributionCount weekday } } } } } }''','variables':{'login':USER}})
-        if result.get('errors'): raise RuntimeError('GraphQL returned errors')
-        data['calendar']=result['data']['user']['contributionsCollection']['contributionCalendar']
-    except Exception as e:
-        print(f'Calendar unavailable: {e}',file=sys.stderr)
-    return data
+"""Draw public GitHub activity using the REST and GraphQL APIs.
 
-def render(d):
-    # Native SVG only; no third-party image services.
-    def t(x,y,s,sz=16,c='#e8f3ff',weight=400,extra=''):
-        return f'<text x="{x}" y="{y}" font-size="{sz}" fill="{c}" font-weight="{weight}" {extra}>{escape(str(s))}</text>'
-    b='''<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="330" viewBox="0 0 1000 330" font-family="Arial, Helvetica, sans-serif"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#11213a"/><stop offset="1" stop-color="#10132c"/></linearGradient><linearGradient id="edge" x2="1" y2="1"><stop stop-color="#64e9ff"/><stop offset="1" stop-color="#a278ff"/></linearGradient><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#5689d1" stroke-opacity=".1" fill="none"/></pattern></defs><rect x="1" y="1" width="998" height="328" rx="19" fill="url(#bg)" stroke="url(#edge)"/><rect x="2" y="2" width="996" height="326" rx="18" fill="url(#grid)"/><path d="M20 2H385L370 5H20Z" fill="#64e9ff"/><path d="M24 44H976" stroke="#64e9ff" opacity=".25"/>'''
-    b+=t(24,31,'05 / GITHUB ANALYTICS',17,'#64e9ff',700,'letter-spacing="2"')+t(975,31,'PUBLIC ACTIVITY',12,'#a5b9d8',600,'text-anchor="end" letter-spacing="1.4"')
-    cal=d.get('calendar')
-    metrics=[('PUBLIC REPOS',d.get('repos','—')),('STARS EARNED',d.get('stars','—')),('FOLLOWERS',d.get('followers','—')),('CONTRIBUTIONS',cal['totalContributions'] if cal else '—')]
-    for i,(label,val) in enumerate(metrics):
-        x=24+i*241
-        b+=f'<rect x="{x}" y="58" width="229" height="63" rx="9" fill="#0b182d" stroke="#334b73"/>'+t(x+13,77,label,11,'#a5b9d8',700,'letter-spacing="1"')+t(x+13,108,val,29,'#64e9ff' if i%2==0 else '#b696ff',700)
-    b+=t(24,147,'3D CONTRIBUTION LANDSCAPE',14,'#e8f3ff',700,'letter-spacing="1"')
-    if cal:
-        weeks=cal['weeks']; maxn=max([day['contributionCount'] for week in weeks for day in week['contributionDays']]+[1]); n=len(weeks)
-        # Axonometric chart with one prism per day. Back-to-front ordering.
-        sx=min(15,800/max(n,1)); sy=4; ww=sx-1.6
-        for weeki,week in enumerate(weeks):
-            for day in week['contributionDays']:
-                wd=day['weekday']; count=day['contributionCount']; x=47+weeki*sx+wd*4; y=250+wd*7
-                h=3+63*(count/maxn)**.55 if count else 1.5
-                color='#23526c' if count==0 else '#33a7c7' if count/maxn<.2 else '#5ce1fc' if count/maxn<.65 else '#b696ff'
-                b+=f'<g><title>{escape(day["date"])}: {count} contributions</title><path d="M{x:.1f} {y-h:.1f}l{ww:.1f} 0 3 -3 -{ww:.1f} 0Z" fill="{color}"/><path d="M{x:.1f} {y-h:.1f}v{h:.1f}h{ww:.1f}v-{h:.1f}Z" fill="{color}" fill-opacity=".66"/><path d="M{x+ww:.1f} {y-h:.1f}l3 -3v{h:.1f}l-3 3Z" fill="{color}" fill-opacity=".37"/></g>'
-        b+=t(24,310,'Each prism = one day · height = contribution count',12,'#a5b9d8')
+Use --placeholder for an offline preview without metrics.
+"""
+from datetime import datetime, timezone
+from html import escape
+import json
+import os
+from pathlib import Path
+import sys
+from urllib.request import Request, urlopen
+
+
+ROOT = Path(__file__).resolve().parents[1] / 'assets'
+USER = os.getenv('PROFILE_USER', 'sw-8189')
+TOKEN = os.getenv('GITHUB_TOKEN', '')
+PAPER = '#f4f1e9'
+INK = '#171917'
+MUTED = '#54554e'
+VERMILION = '#ed4b28'
+RULE = '#d1cec3'
+QUERY = """
+query($login: String!) {
+  user(login: $login) {
+    contributionsCollection {
+      contributionCalendar {
+        totalContributions
+        weeks { contributionDays { date contributionCount weekday } }
+      }
+    }
+  }
+}
+"""
+
+
+def request(url, payload=None):
+    headers = {
+        'Accept': 'application/vnd.github+json',
+        'User-Agent': 'profile-dashboard',
+        'X-GitHub-Api-Version': '2022-11-28',
+    }
+    if TOKEN:
+        headers['Authorization'] = 'Bearer ' + TOKEN
+    if payload:
+        headers['Content-Type'] = 'application/json'
+    body = json.dumps(payload).encode() if payload else None
+    with urlopen(Request(url, data=body, headers=headers), timeout=35) as response:
+        return json.load(response)
+
+
+def collect():
+    profile = request(f'https://api.github.com/users/{USER}')
+    stars = 0
+    page = 1
+    while True:
+        repos = request(f'https://api.github.com/users/{USER}/repos?per_page=100&page={page}&type=owner')
+        stars += sum(repo['stargazers_count'] for repo in repos if not repo['fork'])
+        if len(repos) < 100:
+            break
+        page += 1
+
+    calendar = None
+    try:
+        result = request('https://api.github.com/graphql', {'query': QUERY, 'variables': {'login': USER}})
+        if result.get('errors'):
+            raise RuntimeError('GraphQL returned errors')
+        calendar = result['data']['user']['contributionsCollection']['contributionCalendar']
+    except Exception as error:
+        print(f'Calendar unavailable: {error}', file=sys.stderr)
+    return {'repos': profile['public_repos'], 'stars': stars, 'followers': profile['followers'], 'calendar': calendar}
+
+
+def label(x, y, value, size, *, color=INK, weight=400, anchor='start', mono=False):
+    family = ' font-family="Consolas, monospace"' if mono else ''
+    return (
+        f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-size="{size}" '
+        f'font-weight="{weight}" fill="{color}"{family}>{escape(str(value))}</text>'
+    )
+
+
+def draw_calendar(weeks):
+    # The front of the relief is the last weekday. Render each row from back to front.
+    days = [(day['weekday'], week, day) for week, record in enumerate(weeks) for day in record['contributionDays']]
+    if not days:
+        return []
+    pitch = min(18, 747 / len(weeks))
+    peak = max(max(day['contributionCount'] for _, _, day in days), 1)
+    start_x = (840 - len(weeks) * pitch - 20) / 2
+    art = []
+    for row, week, day in sorted(days, key=lambda entry: (entry[0], -entry[1])):
+        amount = day['contributionCount']
+        x = start_x + week * pitch + row * 3.2
+        y = 224 - week * .21 + row * 6.8
+        width = pitch * .88
+        depth_x, depth_y = 2.7, 5.8
+        height = 56 * amount / peak
+        title = escape(f"{day['date']}: {amount} contributions")
+        art.append(f'<g><title>{title}</title>')
+        if amount:
+            art.append(
+                f'<path d="M{x:.2f} {y-height:.2f}l{depth_x} {depth_y}v{height:.2f}'
+                f'l-{depth_x} -{depth_y}z" fill="#942e1c"/>'
+                f'<path d="M{x+depth_x:.2f} {y+depth_y-height:.2f}l{width:.2f} -.18'
+                f'v{height:.2f}l-{width:.2f} .18z" fill="#c83b20"/>'
+            )
+        top = VERMILION if amount else '#d6d3c8'
+        art.append(
+            f'<path d="M{x:.2f} {y-height:.2f}l{width:.2f} -.18 {depth_x} {depth_y} '
+            f'-{width:.2f} .18z" fill="{top}"/></g>'
+        )
+    return art
+
+
+def render(data):
+    calendar = data.get('calendar')
+    chart = draw_calendar(calendar['weeks']) if calendar else []
+    height = 335 if chart else 176
+    art = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="840" height="{height}" viewBox="0 0 840 {height}" '
+        'role="img" aria-labelledby="title desc" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">',
+        '<title id="title">GitHub activity</title>',
+        '<desc id="desc">Public repositories, stars earned on non-fork repositories, followers, and contributions. '
+        'Taller columns represent more contributions on that day.</desc>',
+        f'<rect width="840" height="{height}" fill="{PAPER}"/>',
+    ]
+    metrics = [
+        ('Public repos', data.get('repos')),
+        ('Stars earned', data.get('stars')),
+        ('Followers', data.get('followers')),
+        ('Contributions', calendar['totalContributions'] if calendar else None),
+    ]
+    for index, (name, count) in enumerate(metrics):
+        x = 26 + index * 201
+        if index:
+            art.append(f'<path d="M{x-13} 21v66" stroke="{RULE}"/>')
+        value = '—' if count is None else f'{count:,}'
+        size = min(54, 262 // max(1, len(value)))
+        art.append(label(x, 60, value, size, color='#c53e23' if index == 3 else INK, weight=600))
+        art.append(label(x + 1, 87, name, 21, color=MUTED))
+    art.append(f'<path d="M26 111h788" stroke="{INK}"/>')
+
+    if chart:
+        art.append(label(26, 146, 'Daily contributions', 25, weight=600))
+        art.extend(chart)
+        dates = [day['date'] for week in calendar['weeks'] for day in week['contributionDays']]
+        first, last = [datetime.fromisoformat(s).strftime('%b %Y') for s in (min(dates), max(dates))]
+        art.append(label(814, 145, f'{first} – {last}', 18, color=MUTED, anchor='end', mono=True))
+        art.append(f'<path d="M26 289h788" stroke="{RULE}"/>')
+        art.append(label(26, 316, 'Height = daily count', 17, color=MUTED, mono=True))
     else:
-        b+='<rect x="24" y="163" width="952" height="122" rx="12" fill="#091524" stroke="#30446e" stroke-dasharray="5 5"/>'+t(500,217,'Contribution calendar pending',22,'#a5b9d8',600,'text-anchor="middle"')+t(500,242,'Run the profile analytics workflow to load real data.',14,'#a5b9d8',400,'text-anchor="middle"')
-    stamp=d.get('updated','Waiting for first sync')
-    b+=t(976,310,stamp,11,'#a5b9d8',400,'text-anchor="end"')+'</svg>'
-    return b
-if __name__=='__main__':
-    if '--placeholder' in sys.argv: d={}
+        art.append(label(26, 149, 'Calendar unavailable', 23, weight=500))
+    stamp = data.get('updated', 'Awaiting first sync')
+    art.append(label(814, height - 19 if chart else 149, stamp, 17, color=MUTED, anchor='end', mono=True))
+    art.append('</svg>')
+    return '\n'.join(art) + '\n'
+
+
+if __name__ == '__main__':
+    if '--placeholder' in sys.argv:
+        snapshot = {}
     else:
-        d=collect(); d['updated']='Updated '+datetime.now(timezone.utc).strftime('%Y-%m-%d UTC')
-    p=ROOT/'analytics.svg'; p.write_text(render(d),encoding='utf-8')
+        snapshot = collect()
+        snapshot['updated'] = 'Updated ' + datetime.now(timezone.utc).strftime('%Y-%m-%d UTC')
+    (ROOT / 'analytics.svg').write_text(render(snapshot), encoding='utf-8')
