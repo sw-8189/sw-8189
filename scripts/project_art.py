@@ -1,253 +1,175 @@
-"""Render four self-contained project plates for the profile README."""
-
-from itertools import combinations
-from math import cos, exp, pi, sin, sqrt
+"""Self-contained, animated illustrations for the project gallery."""
+from math import cos, exp, pi, sin, sqrt, tau
+from random import Random
 from pathlib import Path
 
 
-INK = "#171917"
-PAPER = "#f4f1e9"
-ORANGE = "#ed4b28"
+def line(points, color, width=1, opacity=1, extra=""):
+    d = " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
+    return (f'<path d="M{d}" fill="none" stroke="{color}" stroke-width="{width}" '
+            f'opacity="{opacity:.2f}" stroke-linecap="round" {extra}/>')
 
 
-def outline(points, closed=True):
-    coords = " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
-    return "M" + coords + ("Z" if closed else "")
+def spark(x, y, r, color="#e1faff", animate=False):
+    pulse = ' class="pulse"' if animate else ''
+    return (f'<g transform="translate({x:.1f} {y:.1f})"><g{pulse}>'
+            f'<circle r="{r*3:.1f}" fill="url(#bloom)"/>'
+            f'<circle r="{r:.1f}" fill="{color}"/></g></g>')
 
 
-def surface(points, color, edge="none", width=1):
-    return (f'<path d="{outline(points)}" fill="{color}" stroke="{edge}" '
-            f'stroke-width="{width}" stroke-linejoin="round"/>')
-
-
-def line(points, color, width=1, opacity=1):
-    return (f'<path d="{outline(points, False)}" fill="none" stroke="{color}" '
-            f'stroke-width="{width}" opacity="{opacity}" stroke-linecap="round"/>')
-
-
-def iso(x, y, z, cx, cy):
-    return cx + .9 * x - .75 * y, cy + .27 * x + .37 * y - z
-
-
-def plate(title, description, artwork, dark=False):
-    paper, ink = (INK, PAPER) if dark else (PAPER, INK)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="560" height="310" viewBox="0 0 560 310" role="img" aria-labelledby="title desc">
-<title id="title">{title}</title><desc id="desc">{description}</desc>
+def plate(title, colors, body):
+    a, b, night, glow = colors
+    rng = Random(title)
+    stars = []
+    for _ in range(135):
+        x, y, r = rng.randrange(560), rng.randrange(310), rng.uniform(.24,1.1)
+        stars.append(f'<circle cx="{x}" cy="{y}" r="{r:.1f}" opacity="{rng.uniform(.12,.8):.2f}"/>')
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 310" width="560" height="310" role="img">
+<title>{title}</title>
 <defs>
-  <radialGradient id="shadow"><stop stop-color="#201b16" stop-opacity=".28"/><stop offset="1" stop-color="#201b16" stop-opacity="0"/></radialGradient>
-  <linearGradient id="copper" x2="1" y2=".7" gradientUnits="objectBoundingBox"><stop stop-color="#ffb089"/><stop offset=".48" stop-color="#f96e42"/><stop offset="1" stop-color="#da3a20"/></linearGradient>
-  <linearGradient id="ceramic" x2=".85" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fffdf5"/><stop offset="1" stop-color="#b9b7ab"/></linearGradient>
+  <radialGradient id="sky" r=".73"><stop stop-color="{glow}"/><stop offset="1" stop-color="{night}"/></radialGradient>
+  <radialGradient id="bloom"><stop stop-color="{a}" stop-opacity=".9"/><stop offset="1" stop-color="{a}" stop-opacity="0"/></radialGradient>
+  <linearGradient id="silk" x2="1" y2=".36"><stop stop-color="{a}"/><stop offset=".48" stop-color="#f4ffff"/><stop offset="1" stop-color="{b}"/></linearGradient>
+  <linearGradient id="glass" x2=".93" y2=".65"><stop stop-color="{a}" stop-opacity=".64"/><stop offset=".27" stop-color="{a}" stop-opacity=".1"/><stop offset=".65" stop-color="{b}" stop-opacity=".24"/><stop offset="1" stop-color="{a}" stop-opacity=".55"/></linearGradient>
+  <filter id="soft" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
 </defs>
 <style>
 @media (prefers-reduced-motion:no-preference) {{
-  .lift {{animation:lift 7s ease-in-out infinite alternate}}
-  .trace {{animation:trace 8s linear infinite}}
-  @keyframes lift {{from {{transform:translateY(0)}} to {{transform:translateY(-6px)}}}}
-  @keyframes trace {{to {{stroke-dashoffset:-42}}}}
+  .float {{animation: float 5s ease-in-out infinite alternate}}
+  .pulse {{animation: pulse 2.7s ease-in-out infinite alternate}}
+  .stream {{animation: stream 7s linear infinite}}
+  @keyframes float {{to {{transform:translateY(-7px)}}}}
+  @keyframes pulse {{to {{opacity:.32}}}}
+  @keyframes stream {{to {{stroke-dashoffset:-200}}}}
 }}
 </style>
-<rect width="560" height="310" fill="{paper}"/>
-{artwork}
-<text x="24" y="284" fill="{ink}" font-family="Helvetica Neue,Arial,sans-serif" font-size="37" font-weight="600" letter-spacing="-1.9">{title}</text>
-<path d="M516 279l17-17m-14 0h14v14" fill="none" stroke="{ink}" stroke-width="2.2" stroke-linecap="square"/>
+<rect width="560" height="310" fill="url(#sky)"/>
+<g fill="{a}">{''.join(stars)}</g>
+{''.join(body)}
 </svg>
 '''
 
 
-def rounded_plate():
-    # Sample rounded corners so a single affine projection works for every layer.
-    pts = []
-    for cx, cy, start in [(115, 63, 0), (-115, 63, 90), (-115, -63, 180), (115, -63, 270)]:
-        for step in range(7):
-            a = (start + step * 15) * pi / 180
-            pts.append((cx + 12 * cos(a), cy + 12 * sin(a)))
-    return pts
-
-
 def retrieval():
-    pieces = ['<ellipse cx="286" cy="225" rx="172" ry="31" fill="url(#shadow)"/>']
-    rim = rounded_plate()
-    for layer in range(7):
-        selected = layer == 4
-        offset = 44 if selected else layer * 2
-        z = layer * 14
-
-        def project(x, y, depth=0):
-            return iso(x + offset, y, z + depth, 273, 178)
-
-        if layer == 6:
-            pieces.append('<g class="lift">')
-        pieces.append(surface([project(x, y, -3.2) for x, y in rim],
-                              "#9f351e" if selected else "#72746c"))
-        pieces.append(surface([project(x, y) for x, y in rim],
-                              "url(#copper)" if selected else "url(#ceramic)",
-                              "#d24929" if selected else "#8a8c83", .9))
-        if layer == 6:
-            for i in range(13):
-                # A fingerprint of nested retrieval contours is engraved into the lid.
-                radius = 1 - i / 15
-                ring = []
-                for k in range(81):
-                    a = k * pi / 40
-                    wave = 1 + .07 * sin(3 * a) + .08 * sin(2 * a - 1)
-                    ring.append(project(7 + 88 * radius * wave * cos(a),
-                                        43 * radius * wave * sin(a), .5))
-                pieces.append(line(ring, "#696d64", 1.35))
-            x, y = project(7, 0)
-            pieces.append(f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="4" ry="2" fill="{ORANGE}"/>')
-            pieces.append("</g>")
-    return plate("Retrieval", "An exploded stack of ceramic retrieval layers with one copper sheet selected.", "".join(pieces))
-
-
-def arch(cx, cy, z, orange):
-    """Project an extruded arcade block. The inner soffit reveals its depth."""
-    outer, inner, leg, depth = 48, 27, 32, 43
-
-    def project(x, y, h):
-        return iso(x, y, z + h, cx, cy)
-
-    soffit = [(inner * cos(pi * i / 40), leg + inner * sin(pi * i / 40))
-              for i in range(41)]
-    # Concave front face, with the portal cut out of its bottom edge.
-    profile = [(-outer, 0), (-outer, 80), (outer, 80), (outer, 0), (inner, 0),
-               *soffit, (-inner, 0)]
-    edge = "#b9b9ad" if not orange else "#db4e2a"
-    elements = [surface([project(x, -depth, h) for x, h in profile],
-                        "#454a43" if not orange else "#862e1c")]
-    for i in range(20, 40):
-        x1, z1 = soffit[i]
-        x2, z2 = soffit[i + 1]
-        light = int(84 + 63 * (i - 20) / 20)
-        tone = f"rgb({light},{light + 1},{light - 6})"
-        if orange:
-            tone = f"rgb({light + 39},{int(light * .47)},{int(light * .30)})"
-        elements.append(surface([project(x1, 0, z1), project(x1, -depth, z1),
-                                 project(x2, -depth, z2), project(x2, 0, z2)],
-                                tone, tone, .6))
-    elements.append(surface([project(-outer, 0, 80), project(-outer, -depth, 80),
-                             project(outer, -depth, 80), project(outer, 0, 80)],
-                            "#ff9d72" if orange else "#fffdf3", edge, .7))
-    for x, bottom, top in [(outer, 0, 80), (-inner, 0, leg)]:
-        elements.append(surface([project(x, 0, bottom), project(x, -depth, bottom),
-                                 project(x, -depth, top), project(x, 0, top)],
-                                "#a23b22" if orange else "#95998d", edge, .6))
-    elements.append(surface([project(x, 0, h) for x, h in profile],
-                            "url(#copper)" if orange else "url(#ceramic)", edge, .7))
-    return "".join(elements)
+    pieces = ['<ellipse cx="280" cy="248" rx="181" ry="34" opacity=".21" fill="url(#bloom)"/>']
+    plate_path = 'M-132 -7 -14 -54 Q0 -59 14 -54 L132 -7 Q148 0 132 7 L14 54 Q0 59 -14 54 L-132 7 Q-148 0 -132 -7Z'
+    for layer in range(4):
+        y = 211 - 36*layer
+        pieces.append(f'<g transform="translate(280 {y})">')
+        if layer == 3:
+            pieces.append('<g class="float">')
+        pieces.extend([
+            f'<path d="{plate_path}" stroke="#3dc8ff" fill="none" filter="url(#soft)" stroke-width="5" opacity=".53"/>',
+            f'<path d="{plate_path}" transform="translate(0 5)" fill="#073677" fill-opacity=".46" stroke="#619fff"/>',
+            f'<path d="{plate_path}" fill="url(#glass)" stroke="url(#silk)" stroke-width="1.8"/>',
+            f'<path d="{plate_path}" transform="scale(.9)" fill="none" stroke="#afffff" stroke-opacity=".4"/>',
+            '<path d="M-101 19 0 59 101 19" fill="none" stroke="#b4ffff" stroke-width="2" stroke-opacity=".7"/>',
+            '<ellipse rx="56" ry="22" fill="url(#bloom)" opacity=".77"/>',
+        ])
+        if layer == 3:
+            for i in range(1,8):
+                pieces.append(f'<ellipse rx="{i*10}" ry="{i*4}" stroke="#bbffff" stroke-width=".95" fill="none" opacity=".78"/>')
+            pieces.append(spark(0,0,5))
+            pieces.append('</g>')
+        pieces.append('</g>')
+    for x,y in [(280,58),(218,121),(342,95)]:
+        pieces.append(line([(x,y-31),(x,y+88)],"#94ffff",1,.52))
+        pieces.append(spark(x,y-31,2.7,animate=True))
+    for i in range(2):
+        pieces.append(f'<ellipse cx="280" cy="160" rx="{209+i*13}" ry="{80+i*6}" transform="rotate(-12 280 160)" stroke="#65d6ff" stroke-opacity=".22" fill="none" stroke-dasharray="2 5"/>')
+    return plate('Retrieval through layers of glass', ("#85ffff","#2675ed","#061329","#103676"), pieces)
 
 
 def learning():
-    parts = []
-    for x in range(-5, 6):
-        parts.append(line([iso(x * 42, j, 0, 281, 202) for j in (-125, 125)], "#d2d9c9", .65, .13))
-    for y in range(-3, 4):
-        parts.append(line([iso(j, y * 42, 0, 281, 202) for j in (-220, 220)], "#d2d9c9", .65, .13))
-    for x, y, z, terra in [(0, -49, 0, False), (98, -49, 0, False),
-                          (-98, 0, 0, False), (0, 0, 0, False), (98, 0, 0, False),
-                          (-49, 0, 80, False), (49, 0, 80, True)]:
-        cx, cy = iso(x, y, 0, 271, 204)
-        block = arch(cx, cy, z, terra)
-        parts.append(f'<g class="lift">{block}</g>' if terra else block)
-    model = '<g transform="translate(19,23) scale(.93)">' + "".join(parts) + "</g>"
-    return plate("Learning", "Two storeys of interlocking architectural arches, with a terracotta module lifting from the upper row.", model, True)
+    art = ['<ellipse cx="280" cy="233" rx="196" ry="30" fill="url(#bloom)" opacity=".42"/>']
+    for direction in (-1,1):
+        art.append(f'<g transform="translate(280 229) scale({direction} 1)">')
+        art.append('<path d="M0 7 Q95 -18 173 -9 L151 -119 Q63 -145 0 -59Z" fill="#171545" stroke="#9b89fe" stroke-width="2"/>')
+        for j in range(26):
+            t = j/25
+            x, y = 170 - 57*t, -21 - 76*t
+            path = f'M0 0 C28 {-30-49*t:.1f} 101 {-14-54*t:.1f} {x:.1f} {y:.1f} L{x-20:.1f} {y-94:.1f} Q45 {-132-43*t:.1f} 0 -91Z'
+            if j in (0, 25):
+                art.append(f'<path d="{path}" fill="url(#glass)" fill-opacity=".48" stroke="url(#silk)" stroke-width="1.3"/>')
+            else:
+                art.append(f'<path d="{path}" fill="none" stroke="url(#silk)" stroke-width=".85" opacity=".54"/>')
+        art.append('</g>')
+    art.append('<ellipse cx="280" cy="131" rx="75" ry="130" fill="url(#bloom)" opacity=".52"/>')
+    for i in range(13):
+        x, y = 280 + sin(i*2.4)*(21+i*4), 42+i*6.4
+        art.append(line([(280+(x-280)*.37,187),(x,y)],"#d4b1ff",.8,.38))
+        art.append(spark(x,y,1+i%3*.6,animate=i%2==0))
+    art.append('<path class="float" d="M280 34 Q283 55 297 59 Q283 61 280 84 Q277 61 263 59 Q277 55 280 34" fill="#fff9fe"/>')
+    return plate("An open book of luminous pages", ("#9ab0ff","#fa99f9","#100e2e","#422774"), art)
 
 
 def hypergraph():
-    # Derive the convex hull of a Fibonacci sphere, retaining front and rear
-    # triangles separately to layer its nodes around the inner hyperedges.
-    count = 28
-    cloud = []
-    for i in range(count):
-        h = 1 - 2 * (i + .5) / count
-        angle = pi * (3 - sqrt(5)) * i + .5
-        radius = sqrt(1 - h * h)
-        cloud.append((radius * cos(angle), h, radius * sin(angle)))
+    rng = Random(9)
+    nodes = []
+    for i in range(83):
+        y = 1 - 2*(i+.5)/83
+        phi = i * pi*(3-sqrt(5))
+        radius = sqrt(1-y*y)
+        nodes.append((cos(phi)*radius,y,sin(phi)*radius))
+    nodes.sort(key=lambda p:p[2])
 
-    faces = []
-    for ids in combinations(range(count), 3):
-        a, b, c = (cloud[i] for i in ids)
-        u, v = [[p - q for p, q in zip(pt, a)] for pt in (b, c)]
-        n = (u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2], u[0]*v[1]-u[1]*v[0])
-        offsets = [sum(k*(p-q) for k, p, q in zip(n, pt, a)) for pt in cloud]
-        if min(offsets) >= -1.e-8 or max(offsets) <= 1.e-8:
-            faces.append((sum(cloud[j][2] for j in ids)/3, ids))
+    def project(v):
+        x,y,z = v
+        return 280+x*123+z*11, 155+y*120
 
-    def project(point, scale=1):
-        x, y, z = point
-        return (285 + (x*128 - y*32 + z*12)*scale,
-                137 + (x*28 + y*96 - z*7)*scale)
-
-    rear, front = [], []
-    for depth, ids in sorted(faces):
-        side = front if depth > 0 else rear
-        brightness = int(49 + 81 * (depth + 1) / 2)
-        points = [project(cloud[j]) for j in ids]
-        color = f"rgb({brightness},{brightness+3},{brightness})"
-        side.append(surface(points, "#1e211f" if depth < 0 else "none", color, .9))
-    for i, point in enumerate(cloud):
-        x, y = project(point)
-        z = point[2]
-        side = front if z > 0 else rear
-        side.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{3+z:.1f}" fill="{PAPER if z>0 else "#858b85"}"/>')
-
-    # Connected copper facets fold through the core and back into the outer
-    # network. Fine engraved seams make their different planes legible.
-    core = []
-    for ids, fill in [((19, 24, 16), "#ff9366"), ((19, 11, 16), "#b94023"),
-                      ((16, 11, 8), "#eb5b31"), ((11, 3, 8), "#ae3921"),
-                      ((11, 6, 3), "#fa794a"), ((6, 1, 3), "#cd4827")]:
-        points = [project(cloud[j], .79) for j in ids]
-        core.append(surface(points, fill, "#ffab7e", 1.4))
-        for fraction in (.24, .48, .72):
-            seams = [(x + (points[2][0] - x)*fraction, y + (points[2][1] - y)*fraction)
-                     for x, y in points[:2]]
-            core.append(line(seams, "#ffbe9b", .65, .7))
-        for j, pt in zip(ids, points):
-            core.append(line([pt, project(cloud[j])], "#f59670", 1.3))
-    art = "".join(rear) + '<g class="lift">' + "".join(core) + "</g>" + "".join(front)
-    return plate("Hypergraphs", "Connected copper triangular hyperedges within an open spatial network.", art, True)
+    art = ['<circle cx="280" cy="155" r="121" fill="#042b3e" fill-opacity=".52" stroke="#96fff0" stroke-opacity=".42"/>']
+    for index, v in enumerate(nodes):
+        x,y = project(v)
+        if index == 40:
+            art.append('<circle cx="280" cy="155" r="118" fill="url(#bloom)" opacity=".39"/>')
+        for w in nodes[index+1:]:
+            dist = sum((a-b)**2 for a,b in zip(v,w))
+            if dist < .27:
+                art.append(line([(x,y),project(w)],"url(#silk)",.94,.49+.32*v[2]))
+        if index%4==0:
+            art.append(line([(x,y),(280,155)],"#5adcec",.7,.44))
+        art.append(spark(x,y,1.8+v[2]+rng.random(),animate=index%6==0))
+    for i in range(3):
+        tilt = -18+9*i
+        art.append(f'<ellipse cx="280" cy="155" rx="{189+i*6}" ry="{40+i*5}" transform="rotate({tilt} 280 155)" fill="none" stroke="url(#silk)" stroke-width="1" opacity=".56"/>')
+    art.append(spark(280,155,8))
+    art.append(spark(99,214,4,animate=True))
+    art.append(spark(483,151,3))
+    return plate("A constellation of connected hypergraph nodes", ("#63ffe7","#69bffe","#04182a","#075867"), art)
 
 
 def flight():
-    def terrain(x, y):
-        peaks = [(30, 2, 90, 60, 38), (-53, -16, 54, 36, 31), (84, -47, 38, 36, 30)]
-        return sum(h * exp(-((x-cx)/w)**2 - ((y-cy)/d)**2) for cx, cy, h, w, d in peaks)
-
-    def project(x, y, height=None):
-        return iso(x, y, terrain(x, y) if height is None else height, 295, 164)
-
-    def route(t):
-        x = -151 + 273 * t
-        y = 45 * sin(t * 1.55 * pi + .35)
-        return project(x, y, terrain(x, y) + 25 + 9 * sin(t*pi))
-
-    art = ['<ellipse cx="300" cy="221" rx="186" ry="28" fill="url(#shadow)"/>']
-    for y in range(-88, 89, 4):
-        ridge = [project(x,y) for x in range(-145, 146, 3)]
-        edge = [project(145,y,-5), project(-145,y,-5)]
-        art.append(surface(ridge + edge, "#ebe9de"))
-        art.append(line(ridge, "#5d6258", 1.0))
-    for t in (0, 1):
-        x = -151 + 273 * t
-        y = 45 * sin(t * 1.55 * pi + .35)
-        art.append(line([project(x, y), route(t)], "#ce673e", 1, .7))
-    # A continuous flight line sits above the engraved surface; its moving
-    # highlight is confined to the route and respects reduced-motion settings.
-    pts = [route(i/120) for i in range(121)]
-    art.append(line(pts, ORANGE, 3.6))
-    art.append(f'<path class="trace" d="{outline(pts,False)}" fill="none" stroke="#ffba8f" stroke-width="1.8" stroke-dasharray="5 37"/>')
-    for t in (0, 1):
-        x,y = route(t)
-        art.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.8" fill="{PAPER}" stroke="{ORANGE}" stroke-width="2.3"/>')
-    return plate("Flight paths", "A vermilion flight path rises above a densely engraved topographic relief.", "".join(art))
+    art = ['<circle cx="331" cy="126" r="115" fill="url(#bloom)" opacity=".5"/>',
+           '<linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#fff9dd"/><stop offset=".64" stop-color="#faabd8"/><stop offset="1" stop-color="#ae8af4"/></linearGradient>',
+           '<circle cx="331" cy="126" r="62" fill="url(#dawn)"/>']
+    for i in range(36):
+        t = i/35
+        points = []
+        for x in range(-4,570,6):
+            hills = (73*exp(-((x-125-47*t)/82)**2) + 62*exp(-((x-482+71*t)/92)**2))
+            y = 194 + 151*t - hills*(1.08-.51*t) + 11*sin(x*.023+t*6) + 3*sin(.083*x+t*4)
+            points.append((x,y))
+        coords = " ".join(f"{x},{y:.1f}" for x,y in points)
+        art.append(f'<path d="M{coords} L565 350H-5Z" stroke="none" fill="#101638"/>')
+        art.append(line(points,"url(#silk)",1.1,.27+.6*(1-t)))
+    path = "M49 206 Q160 83 288 163 T523 74"
+    art.append(f'<path d="{path}" stroke="#ffbaec" stroke-width="5" fill="none" filter="url(#soft)"/>')
+    art.append(f'<path d="{path}" stroke="#ffddfb" stroke-width="1.7" fill="none"/>')
+    art.append(f'<path class="stream" d="{path}" stroke="#fff" stroke-dasharray="4 96" stroke-width="4" stroke-linecap="round" fill="none"/>')
+    art += [spark(49,206,4),spark(523,74,4,animate=True)]
+    return plate("Flight path above terrain at dusk", ("#e99cff","#718fff","#0e1030","#573e8e"), art)
 
 
 def render_projects():
-    return {"project-rag.svg": retrieval(), "project-learning.svg": learning(),
-            "project-hegcl.svg": hypergraph(), "project-dataset.svg": flight()}
+    return {
+        "project-rag.svg": retrieval(),
+        "project-learning.svg": learning(),
+        "project-hegcl.svg": hypergraph(),
+        "project-dataset.svg": flight(),
+    }
 
 
 if __name__ == "__main__":
     folder = Path(__file__).resolve().parents[1] / "assets"
-    for name, content in render_projects().items():
-        (folder / name).write_text(content, encoding="utf-8")
+    for filename, content in render_projects().items():
+        (folder / filename).write_text(content, encoding="utf-8")

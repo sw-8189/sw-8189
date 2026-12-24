@@ -14,11 +14,10 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1] / 'assets'
 USER = os.getenv('PROFILE_USER', 'sw-8189')
 TOKEN = os.getenv('GITHUB_TOKEN', '')
-PAPER = '#f4f1e9'
-INK = '#171917'
-MUTED = '#54554e'
-VERMILION = '#ed4b28'
-RULE = '#d1cec3'
+INK = '#f0f6ff'
+MUTED = '#abbfdc'
+ACCENTS = ('#8cece8', '#98d9ff', '#c3bbff', '#91fbd8')
+RULE = '#28405f'
 QUERY = """
 query($login: String!) {
   user(login: $login) {
@@ -99,11 +98,11 @@ def draw_calendar(weeks):
         if amount:
             art.append(
                 f'<path d="M{x:.2f} {y-height:.2f}l{depth_x} {depth_y}v{height:.2f}'
-                f'l-{depth_x} -{depth_y}z" fill="#942e1c"/>'
+                f'l-{depth_x} -{depth_y}z" fill="#3386c5"/>'
                 f'<path d="M{x+depth_x:.2f} {y+depth_y-height:.2f}l{width:.2f} -.18'
-                f'v{height:.2f}l-{width:.2f} .18z" fill="#c83b20"/>'
+                f'v{height:.2f}l-{width:.2f} .18z" fill="url(#column)"/>'
             )
-        top = VERMILION if amount else '#d6d3c8'
+        top = '#a1ffed' if amount else '#254166'
         art.append(
             f'<path d="M{x:.2f} {y-height:.2f}l{width:.2f} -.18 {depth_x} {depth_y} '
             f'-{width:.2f} .18z" fill="{top}"/></g>'
@@ -121,7 +120,13 @@ def render(data):
         '<title id="title">GitHub activity</title>',
         '<desc id="desc">Public repositories, stars earned on non-fork repositories, followers, and contributions. '
         'Taller columns represent more contributions on that day.</desc>',
-        f'<rect width="840" height="{height}" fill="{PAPER}"/>',
+        '<defs><linearGradient id="night" x2="1" y2=".7">'
+        '<stop stop-color="#070f24"/><stop offset=".55" stop-color="#102444"/>'
+        '<stop offset="1" stop-color="#141533"/></linearGradient>'
+        '<linearGradient id="column" x2=".18" y2="1">'
+        '<stop stop-color="#73e9f3"/><stop offset="1" stop-color="#5272e6"/>'
+        '</linearGradient></defs>',
+        f'<rect width="840" height="{height}" rx="16" fill="url(#night)"/>',
     ]
     metrics = [
         ('Public repos', data.get('repos')),
@@ -135,9 +140,9 @@ def render(data):
             art.append(f'<path d="M{x-13} 21v66" stroke="{RULE}"/>')
         value = '—' if count is None else f'{count:,}'
         size = min(54, 262 // max(1, len(value)))
-        art.append(label(x, 60, value, size, color='#c53e23' if index == 3 else INK, weight=600))
+        art.append(label(x, 60, value, size, color=ACCENTS[index], weight=600))
         art.append(label(x + 1, 87, name, 21, color=MUTED))
-    art.append(f'<path d="M26 111h788" stroke="{INK}"/>')
+    art.append(f'<path d="M26 111h788" stroke="{RULE}"/>')
 
     if chart:
         art.append(label(26, 146, 'Daily contributions', 25, weight=600))
