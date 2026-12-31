@@ -12,7 +12,7 @@
 <text x="428" y="60" text-anchor="start" font-size="54" font-weight="600" fill="#c3bbff">11</text>
 <text x="429" y="87" text-anchor="start" font-size="21" font-weight="400" fill="#abbfdc">Followers</text>
 <path d="M616 21v66" stroke="#28405f"/>
-<text x="629" y="60" text-anchor="start" font-size="54" font-weight="600" fill="#91fbd8">65</text>
+<text x="629" y="60" text-anchor="start" font-size="54" font-weight="600" fill="#91fbd8">80</text>
 <text x="630" y="87" text-anchor="start" font-size="21" font-weight="400" fill="#abbfdc">Contributions</text>
 <path d="M26 111h788" stroke="#28405f"/>
 <text x="26" y="146" text-anchor="start" font-size="25" font-weight="600" fill="#f0f6ff">Daily contributions</text>
@@ -35,8 +35,8 @@
 <g><title>2026-11-01: 0 contributions</title>
 <path d="M656.65 214.76l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-10-25: 1 contributions</title>
-<path d="M642.56 208.75l2.7 5.8v6.22l-2.7 -5.8z" fill="#3386c5"/><path d="M645.26 214.55l12.40 -.18v6.22l-12.40 .18z" fill="url(#column)"/>
-<path d="M642.56 208.75l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
+<path d="M642.56 210.30l2.7 5.8v4.67l-2.7 -5.8z" fill="#3386c5"/><path d="M645.26 216.10l12.40 -.18v4.67l-12.40 .18z" fill="url(#column)"/>
+<path d="M642.56 210.30l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
 <g><title>2026-10-18: 0 contributions</title>
 <path d="M628.46 215.18l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-10-11: 0 contributions</title>
@@ -54,11 +54,11 @@
 <g><title>2026-08-30: 0 contributions</title>
 <path d="M529.80 216.65l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-08-23: 7 contributions</title>
-<path d="M515.71 173.30l2.7 5.8v43.56l-2.7 -5.8z" fill="#3386c5"/><path d="M518.41 179.10l12.40 -.18v43.56l-12.40 .18z" fill="url(#column)"/>
-<path d="M515.71 173.30l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
+<path d="M515.71 184.19l2.7 5.8v32.67l-2.7 -5.8z" fill="#3386c5"/><path d="M518.41 189.99l12.40 -.18v32.67l-12.40 .18z" fill="url(#column)"/>
+<path d="M515.71 184.19l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
 <g><title>2026-08-16: 2 contributions</title>
-<path d="M501.61 204.63l2.7 5.8v12.44l-2.7 -5.8z" fill="#3386c5"/><path d="M504.31 210.43l12.40 -.18v12.44l-12.40 .18z" fill="url(#column)"/>
-<path d="M501.61 204.63l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
+<path d="M501.61 207.74l2.7 5.8v9.33l-2.7 -5.8z" fill="#3386c5"/><path d="M504.31 213.54l12.40 -.18v9.33l-12.40 .18z" fill="url(#column)"/>
+<path d="M501.61 207.74l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
 <g><title>2026-08-09: 0 contributions</title>
 <path d="M487.52 217.28l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-08-02: 0 contributions</title>
@@ -80,8 +80,8 @@
 <g><title>2026-06-07: 0 contributions</title>
 <path d="M360.67 219.17l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-05-31: 3 contributions</title>
-<path d="M346.58 200.71l2.7 5.8v18.67l-2.7 -5.8z" fill="#3386c5"/><path d="M349.28 206.51l12.40 -.18v18.67l-12.40 .18z" fill="url(#column)"/>
-<path d="M346.58 200.71l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
+<path d="M346.58 205.38l2.7 5.8v14.00l-2.7 -5.8z" fill="#3386c5"/><path d="M349.28 211.18l12.40 -.18v14.00l-12.40 .18z" fill="url(#column)"/>
+<path d="M346.58 205.38l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
 <g><title>2026-05-24: 0 contributions</title>
 <path d="M332.48 219.59l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-05-17: 0 contributions</title>
@@ -95,8 +95,8 @@
 <g><title>2026-04-19: 0 contributions</title>
 <path d="M262.01 220.64l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-04-12: 9 contributions</title>
-<path d="M247.92 164.85l2.7 5.8v56.00l-2.7 -5.8z" fill="#3386c5"/><path d="M250.62 170.65l12.40 -.18v56.00l-12.40 .18z" fill="url(#column)"/>
-<path d="M247.92 164.85l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
+<path d="M247.92 178.85l2.7 5.8v42.00l-2.7 -5.8z" fill="#3386c5"/><path d="M250.62 184.65l12.40 -.18v42.00l-12.40 .18z" fill="url(#column)"/>
+<path d="M247.92 178.85l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
 <g><title>2026-04-05: 0 contributions</title>
 <path d="M233.82 221.06l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-03-29: 0 contributions</title>
@@ -190,8 +190,8 @@
 <g><title>2026-06-01: 0 contributions</title>
 <path d="M349.78 226.18l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-05-25: 2 contributions</title>
-<path d="M335.68 213.95l2.7 5.8v12.44l-2.7 -5.8z" fill="#3386c5"/><path d="M338.38 219.75l12.40 -.18v12.44l-12.40 .18z" fill="url(#column)"/>
-<path d="M335.68 213.95l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
+<path d="M335.68 217.06l2.7 5.8v9.33l-2.7 -5.8z" fill="#3386c5"/><path d="M338.38 222.86l12.40 -.18v9.33l-12.40 .18z" fill="url(#column)"/>
+<path d="M335.68 217.06l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
 <g><title>2026-05-18: 0 contributions</title>
 <path d="M321.59 226.60l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-05-11: 0 contributions</title>
@@ -203,8 +203,8 @@
 <g><title>2026-04-20: 0 contributions</title>
 <path d="M265.21 227.44l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-04-13: 2 contributions</title>
-<path d="M251.12 215.21l2.7 5.8v12.44l-2.7 -5.8z" fill="#3386c5"/><path d="M253.82 221.01l12.40 -.18v12.44l-12.40 .18z" fill="url(#column)"/>
-<path d="M251.12 215.21l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
+<path d="M251.12 218.32l2.7 5.8v9.33l-2.7 -5.8z" fill="#3386c5"/><path d="M253.82 224.12l12.40 -.18v9.33l-12.40 .18z" fill="url(#column)"/>
+<path d="M251.12 218.32l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
 <g><title>2026-04-06: 0 contributions</title>
 <path d="M237.02 227.86l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-03-30: 0 contributions</title>
@@ -235,9 +235,9 @@
 <path d="M53.79 230.59l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2025-12-29: 0 contributions</title>
 <path d="M39.70 230.80l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
-<g><title>2026-12-29: 1 contributions</title>
-<path d="M775.81 220.46l2.7 5.8v6.22l-2.7 -5.8z" fill="#3386c5"/><path d="M778.51 226.26l12.40 -.18v6.22l-12.40 .18z" fill="url(#column)"/>
-<path d="M775.81 220.46l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
+<g><title>2026-12-29: 3 contributions</title>
+<path d="M775.81 212.68l2.7 5.8v14.00l-2.7 -5.8z" fill="#3386c5"/><path d="M778.51 218.48l12.40 -.18v14.00l-12.40 .18z" fill="url(#column)"/>
+<path d="M775.81 212.68l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
 <g><title>2026-12-22: 0 contributions</title>
 <path d="M761.71 226.89l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-12-15: 0 contributions</title>
@@ -342,9 +342,9 @@
 <path d="M56.99 237.39l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2025-12-30: 0 contributions</title>
 <path d="M42.90 237.60l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
-<g><title>2026-12-30: 2 contributions</title>
-<path d="M779.01 221.04l2.7 5.8v12.44l-2.7 -5.8z" fill="#3386c5"/><path d="M781.71 226.84l12.40 -.18v12.44l-12.40 .18z" fill="url(#column)"/>
-<path d="M779.01 221.04l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
+<g><title>2026-12-30: 12 contributions</title>
+<path d="M779.01 177.48l2.7 5.8v56.00l-2.7 -5.8z" fill="#3386c5"/><path d="M781.71 183.28l12.40 -.18v56.00l-12.40 .18z" fill="url(#column)"/>
+<path d="M779.01 177.48l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
 <g><title>2026-12-23: 0 contributions</title>
 <path d="M764.91 233.69l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-12-16: 0 contributions</title>
@@ -352,8 +352,8 @@
 <g><title>2026-12-09: 0 contributions</title>
 <path d="M736.72 234.11l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-12-02: 9 contributions</title>
-<path d="M722.63 178.32l2.7 5.8v56.00l-2.7 -5.8z" fill="#3386c5"/><path d="M725.33 184.12l12.40 -.18v56.00l-12.40 .18z" fill="url(#column)"/>
-<path d="M722.63 178.32l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
+<path d="M722.63 192.32l2.7 5.8v42.00l-2.7 -5.8z" fill="#3386c5"/><path d="M725.33 198.12l12.40 -.18v42.00l-12.40 .18z" fill="url(#column)"/>
+<path d="M722.63 192.32l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
 <g><title>2026-11-25: 0 contributions</title>
 <path d="M708.53 234.53l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-11-18: 0 contributions</title>
@@ -385,8 +385,8 @@
 <g><title>2026-08-19: 0 contributions</title>
 <path d="M511.21 237.47l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-08-12: 2 contributions</title>
-<path d="M497.12 225.24l2.7 5.8v12.44l-2.7 -5.8z" fill="#3386c5"/><path d="M499.82 231.04l12.40 -.18v12.44l-12.40 .18z" fill="url(#column)"/>
-<path d="M497.12 225.24l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
+<path d="M497.12 228.35l2.7 5.8v9.33l-2.7 -5.8z" fill="#3386c5"/><path d="M499.82 234.15l12.40 -.18v9.33l-12.40 .18z" fill="url(#column)"/>
+<path d="M497.12 228.35l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
 <g><title>2026-08-05: 0 contributions</title>
 <path d="M483.02 237.89l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-07-29: 0 contributions</title>
@@ -396,8 +396,8 @@
 <g><title>2026-07-15: 0 contributions</title>
 <path d="M440.74 238.52l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-07-08: 3 contributions</title>
-<path d="M426.65 220.06l2.7 5.8v18.67l-2.7 -5.8z" fill="#3386c5"/><path d="M429.35 225.86l12.40 -.18v18.67l-12.40 .18z" fill="url(#column)"/>
-<path d="M426.65 220.06l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
+<path d="M426.65 224.73l2.7 5.8v14.00l-2.7 -5.8z" fill="#3386c5"/><path d="M429.35 230.53l12.40 -.18v14.00l-12.40 .18z" fill="url(#column)"/>
+<path d="M426.65 224.73l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
 <g><title>2026-07-01: 0 contributions</title>
 <path d="M412.55 238.94l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-06-24: 0 contributions</title>
@@ -415,8 +415,8 @@
 <g><title>2026-05-13: 0 contributions</title>
 <path d="M313.89 240.41l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-05-06: 1 contributions</title>
-<path d="M299.80 234.40l2.7 5.8v6.22l-2.7 -5.8z" fill="#3386c5"/><path d="M302.50 240.20l12.40 -.18v6.22l-12.40 .18z" fill="url(#column)"/>
-<path d="M299.80 234.40l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
+<path d="M299.80 235.95l2.7 5.8v4.67l-2.7 -5.8z" fill="#3386c5"/><path d="M302.50 241.75l12.40 -.18v4.67l-12.40 .18z" fill="url(#column)"/>
+<path d="M299.80 235.95l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
 <g><title>2026-04-29: 0 contributions</title>
 <path d="M285.70 240.83l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-04-22: 0 contributions</title>
@@ -453,9 +453,12 @@
 <path d="M60.19 244.19l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2025-12-31: 0 contributions</title>
 <path d="M46.10 244.40l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
+<g><title>2026-12-31: 3 contributions</title>
+<path d="M782.21 226.28l2.7 5.8v14.00l-2.7 -5.8z" fill="#3386c5"/><path d="M784.91 232.08l12.40 -.18v14.00l-12.40 .18z" fill="url(#column)"/>
+<path d="M782.21 226.28l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
 <g><title>2026-12-24: 1 contributions</title>
-<path d="M768.11 234.27l2.7 5.8v6.22l-2.7 -5.8z" fill="#3386c5"/><path d="M770.81 240.07l12.40 -.18v6.22l-12.40 .18z" fill="url(#column)"/>
-<path d="M768.11 234.27l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
+<path d="M768.11 235.82l2.7 5.8v4.67l-2.7 -5.8z" fill="#3386c5"/><path d="M770.81 241.62l12.40 -.18v4.67l-12.40 .18z" fill="url(#column)"/>
+<path d="M768.11 235.82l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
 <g><title>2026-12-17: 0 contributions</title>
 <path d="M754.02 240.70l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-12-10: 0 contributions</title>
@@ -493,13 +496,13 @@
 <g><title>2026-08-20: 0 contributions</title>
 <path d="M514.41 244.27l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-08-13: 5 contributions</title>
-<path d="M500.32 213.37l2.7 5.8v31.11l-2.7 -5.8z" fill="#3386c5"/><path d="M503.02 219.17l12.40 -.18v31.11l-12.40 .18z" fill="url(#column)"/>
-<path d="M500.32 213.37l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
+<path d="M500.32 221.15l2.7 5.8v23.33l-2.7 -5.8z" fill="#3386c5"/><path d="M503.02 226.95l12.40 -.18v23.33l-12.40 .18z" fill="url(#column)"/>
+<path d="M500.32 221.15l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
 <g><title>2026-08-06: 0 contributions</title>
 <path d="M486.22 244.69l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-07-30: 4 contributions</title>
-<path d="M472.13 220.01l2.7 5.8v24.89l-2.7 -5.8z" fill="#3386c5"/><path d="M474.83 225.81l12.40 -.18v24.89l-12.40 .18z" fill="url(#column)"/>
-<path d="M472.13 220.01l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
+<path d="M472.13 226.23l2.7 5.8v18.67l-2.7 -5.8z" fill="#3386c5"/><path d="M474.83 232.03l12.40 -.18v18.67l-12.40 .18z" fill="url(#column)"/>
+<path d="M472.13 226.23l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
 <g><title>2026-07-23: 0 contributions</title>
 <path d="M458.04 245.11l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-07-16: 0 contributions</title>
@@ -529,8 +532,8 @@
 <g><title>2026-04-23: 0 contributions</title>
 <path d="M274.81 247.84l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-04-16: 3 contributions</title>
-<path d="M260.72 229.38l2.7 5.8v18.67l-2.7 -5.8z" fill="#3386c5"/><path d="M263.42 235.18l12.40 -.18v18.67l-12.40 .18z" fill="url(#column)"/>
-<path d="M260.72 229.38l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
+<path d="M260.72 234.05l2.7 5.8v14.00l-2.7 -5.8z" fill="#3386c5"/><path d="M263.42 239.85l12.40 -.18v14.00l-12.40 .18z" fill="url(#column)"/>
+<path d="M260.72 234.05l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
 <g><title>2026-04-09: 0 contributions</title>
 <path d="M246.62 248.26l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-04-02: 0 contributions</title>
@@ -600,8 +603,8 @@
 <g><title>2026-08-21: 0 contributions</title>
 <path d="M517.61 251.07l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-08-14: 4 contributions</title>
-<path d="M503.52 226.39l2.7 5.8v24.89l-2.7 -5.8z" fill="#3386c5"/><path d="M506.22 232.19l12.40 -.18v24.89l-12.40 .18z" fill="url(#column)"/>
-<path d="M503.52 226.39l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
+<path d="M503.52 232.61l2.7 5.8v18.67l-2.7 -5.8z" fill="#3386c5"/><path d="M506.22 238.41l12.40 -.18v18.67l-12.40 .18z" fill="url(#column)"/>
+<path d="M503.52 232.61l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
 <g><title>2026-08-07: 0 contributions</title>
 <path d="M489.42 251.49l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-07-31: 0 contributions</title>
@@ -625,8 +628,8 @@
 <g><title>2026-05-29: 0 contributions</title>
 <path d="M348.48 253.59l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-05-22: 2 contributions</title>
-<path d="M334.39 241.36l2.7 5.8v12.44l-2.7 -5.8z" fill="#3386c5"/><path d="M337.09 247.16l12.40 -.18v12.44l-12.40 .18z" fill="url(#column)"/>
-<path d="M334.39 241.36l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
+<path d="M334.39 244.47l2.7 5.8v9.33l-2.7 -5.8z" fill="#3386c5"/><path d="M337.09 250.27l12.40 -.18v9.33l-12.40 .18z" fill="url(#column)"/>
+<path d="M334.39 244.47l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
 <g><title>2026-05-15: 0 contributions</title>
 <path d="M320.29 254.01l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-05-08: 0 contributions</title>
@@ -636,8 +639,8 @@
 <g><title>2026-04-24: 0 contributions</title>
 <path d="M278.01 254.64l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-04-17: 2 contributions</title>
-<path d="M263.92 242.41l2.7 5.8v12.44l-2.7 -5.8z" fill="#3386c5"/><path d="M266.62 248.21l12.40 -.18v12.44l-12.40 .18z" fill="url(#column)"/>
-<path d="M263.92 242.41l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
+<path d="M263.92 245.52l2.7 5.8v9.33l-2.7 -5.8z" fill="#3386c5"/><path d="M266.62 251.32l12.40 -.18v9.33l-12.40 .18z" fill="url(#column)"/>
+<path d="M263.92 245.52l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#a1ffed"/></g>
 <g><title>2026-04-10: 0 contributions</title>
 <path d="M249.82 255.06l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-04-03: 0 contributions</title>
@@ -775,5 +778,5 @@
 <text x="814" y="145" text-anchor="end" font-size="18" font-weight="400" fill="#abbfdc" font-family="Consolas, monospace">Dec 2025 – Dec 2026</text>
 <path d="M26 289h788" stroke="#28405f"/>
 <text x="26" y="316" text-anchor="start" font-size="17" font-weight="400" fill="#abbfdc" font-family="Consolas, monospace">Height = daily count</text>
-<text x="814" y="316" text-anchor="end" font-size="17" font-weight="400" fill="#abbfdc" font-family="Consolas, monospace">Updated 2026-12-30 UTC</text>
+<text x="814" y="316" text-anchor="end" font-size="17" font-weight="400" fill="#abbfdc" font-family="Consolas, monospace">Updated 2026-12-31 UTC</text>
 </svg>
