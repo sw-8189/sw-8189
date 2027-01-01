@@ -564,6 +564,8 @@
 <path d="M63.39 250.99l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-01-01: 0 contributions</title>
 <path d="M49.30 251.20l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
+<g><title>2027-01-01: 0 contributions</title>
+<path d="M785.41 247.08l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-12-25: 0 contributions</title>
 <path d="M771.31 247.29l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-12-18: 0 contributions</title>
@@ -775,8 +777,8 @@
 <path d="M69.79 264.59l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
 <g><title>2026-01-03: 0 contributions</title>
 <path d="M55.70 264.80l12.40 -.18 2.7 5.8 -12.40 .18z" fill="#254166"/></g>
-<text x="814" y="145" text-anchor="end" font-size="18" font-weight="400" fill="#abbfdc" font-family="Consolas, monospace">Dec 2025 – Dec 2026</text>
+<text x="814" y="145" text-anchor="end" font-size="18" font-weight="400" fill="#abbfdc" font-family="Consolas, monospace">Dec 2025 – Jan 2027</text>
 <path d="M26 289h788" stroke="#28405f"/>
 <text x="26" y="316" text-anchor="start" font-size="17" font-weight="400" fill="#abbfdc" font-family="Consolas, monospace">Height = daily count</text>
-<text x="814" y="316" text-anchor="end" font-size="17" font-weight="400" fill="#abbfdc" font-family="Consolas, monospace">Updated 2026-12-31 UTC</text>
+<text x="814" y="316" text-anchor="end" font-size="17" font-weight="400" fill="#abbfdc" font-family="Consolas, monospace">Updated 2027-01-01 UTC</text>
 </svg>
